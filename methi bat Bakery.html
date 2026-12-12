@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meethi Baat Bakes | Homemade cakes in Karachi</title>
+<meta name="description" content="Homemade cakes, brownies and cupcakes in Gulshan-e-Iqbal, Karachi. Build your order and send it on WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --choc:#3a1f1b; --pink:#f7c9d2; --pistachio:#b5d08a; --saffron:#f4b73c; --paper:#fff6f4;
+  --display:"Bagel Fat One","Trebuchet MS",system-ui,sans-serif;
+  --body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:var(--body);color:var(--choc);background:var(--paper);line-height:1.6;font-size:1.05rem;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--choc);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 1.25rem}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:var(--pink);transition:box-shadow .3s}
+header.scrolled{box-shadow:0 4px 16px rgba(58,31,27,.18)}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:.8rem 0;gap:1rem}
+.logo{font-family:var(--display);font-size:1.3rem;text-decoration:none}
+.nav ul{display:flex;gap:1.4rem;list-style:none;font-weight:500;align-items:center}
+.nav ul a{text-decoration:none;position:relative}
+.nav ul a:not(.btn)::after{content:"";position:absolute;left:0;bottom:-3px;height:2px;width:100%;background:var(--choc);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.nav ul a:not(.btn):hover::after{transform:scaleX(1)}
+.burger{display:none;background:none;border:2px solid var(--choc);border-radius:10px;padding:.35rem .7rem;font:inherit;font-weight:700;color:inherit;cursor:pointer}
+
+.btn{display:inline-block;background:var(--choc);color:var(--paper);padding:.8rem 1.4rem;border-radius:999px;font:inherit;font-weight:700;text-decoration:none;border:0;cursor:pointer;transition:transform .15s,background .2s}
+.btn:hover{background:#56302a;transform:translateY(-2px)}
+.btn:active{transform:translateY(0) scale(.97)}
+.btn.alt{background:var(--saffron);color:var(--choc)}
+.btn.alt:hover{background:#e6a52a}
+.btn.sm{padding:.5rem 1rem;font-size:.95rem}
+
+/* hero */
+.hero{background:var(--pink);padding:2.5rem 0 5rem;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:2rem;align-items:center;position:relative;z-index:1}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(2.6rem,7.5vw,5.2rem);line-height:1.02}
+h1 span{display:block;overflow:hidden}
+h1 span i{display:block;font-style:normal}
+.hero p{max-width:32rem;margin:1.25rem 0 1.75rem;font-size:1.15rem}
+.hero .btn+.btn{margin-left:.5rem}
+.sprinkle{position:absolute;top:-20px;width:8px;height:20px;border-radius:6px;opacity:.85;pointer-events:none}
+
+/* cake */
+.cake{position:relative;width:min(100%,340px);aspect-ratio:1;margin:0 auto}
+.cake-inner{position:absolute;inset:0}
+.cake .plate{position:absolute;inset:auto 0 6% 0;height:10%;background:var(--paper);border-radius:50%}
+.cake .tier{position:absolute;left:50%;transform:translateX(-50%);border-radius:14px 14px 10px 10px}
+.cake .t1{bottom:14%;width:80%;height:26%;background:var(--choc)}
+.cake .t2{bottom:38%;width:58%;height:22%;background:var(--pistachio)}
+.cake .t3{bottom:58%;width:38%;height:18%;background:var(--saffron)}
+.cake .drip{position:absolute;left:50%;transform:translateX(-50%);bottom:38%;width:58%;height:7%;background:repeating-linear-gradient(90deg,var(--paper) 0 16px,transparent 16px 32px);border-radius:0 0 14px 14px}
+.cake .cherry{position:absolute;left:50%;bottom:76%;width:12%;aspect-ratio:1;background:#c8283b;border-radius:50%;transform:translateX(-50%)}
+
+/* marquee */
+.marquee{background:var(--choc);color:var(--paper);overflow:hidden;white-space:nowrap;padding:.8rem 0;font-family:var(--display);font-size:1.2rem}
+.marquee div{display:inline-block;animation:scroll 28s linear infinite}
+.marquee span{margin:0 1.2rem}
+.marquee span::after{content:"\2022";margin-left:2.4rem;color:var(--saffron)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+section{padding:4rem 0}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(1.9rem,4.5vw,2.8rem);line-height:1.1;margin-bottom:.5rem}
+.sub{max-width:34rem;margin-bottom:1.5rem}
+
+/* filters */
+.tabs{display:flex;gap:.6rem;margin-bottom:1.5rem;flex-wrap:wrap}
+.tab{background:transparent;border:2px solid var(--choc);color:var(--choc);padding:.45rem 1.1rem;border-radius:999px;font:inherit;font-weight:700;cursor:pointer;transition:background .2s,color .2s}
+.tab[aria-pressed="true"]{background:var(--choc);color:var(--paper)}
+
+/* menu */
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.25rem}
+.item{border:2px solid var(--choc);border-radius:18px;padding:1.25rem;display:flex;flex-direction:column;gap:.5rem;transition:transform .2s ease,box-shadow .2s ease;will-change:transform}
+.item:hover{box-shadow:6px 6px 0 var(--choc)}
+.item.c0{background:var(--pink)}.item.c1{background:var(--pistachio)}.item.c2{background:var(--saffron)}.item.c3{background:#fff}
+.item h3{font-family:var(--display);font-weight:400;font-size:1.4rem}
+.item .price{font-weight:700}
+.item .desc{font-size:.95rem}
+.item.hide{display:none}
+.add{margin-top:auto;display:flex;align-items:center;justify-content:space-between;min-height:44px}
+.qty{display:flex;align-items:center;gap:.7rem;font-weight:700}
+.qty button{width:36px;height:36px;border-radius:50%;border:2px solid var(--choc);background:var(--paper);font:inherit;font-size:1.2rem;font-weight:700;cursor:pointer;color:var(--choc)}
+.qty button:hover{background:var(--choc);color:var(--paper)}
+.qty output{min-width:1.4rem;text-align:center;display:inline-block}
+.qty output.pop{animation:pop .3s}
+@keyframes pop{50%{transform:scale(1.5)}}
+
+/* about */
+.about{background:var(--choc);color:var(--paper)}
+.about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:start}
+.about p+p{margin-top:1rem}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.stat{border-left:4px solid var(--saffron);padding-left:1rem}
+.stat b{display:block;font-family:var(--display);font-weight:400;font-size:2.4rem;line-height:1.1}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.25rem;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;padding-top:3.2rem;position:relative}
+.steps li::before{content:counter(s);position:absolute;top:0;left:0;width:2.4rem;height:2.4rem;border-radius:50%;background:var(--pistachio);display:grid;place-items:center;font-family:var(--display)}
+
+/* contact */
+.contact{background:var(--pink)}
+.contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem}
+.info p{margin-bottom:.6rem}
+.summary{background:#fff;border:2px solid var(--choc);border-radius:18px;padding:1.25rem}
+.summary ul{list-style:none;margin:.8rem 0}
+.summary li{display:flex;justify-content:space-between;gap:1rem;padding:.3rem 0;border-bottom:1px dashed rgba(58,31,27,.3)}
+.summary .total{display:flex;justify-content:space-between;font-weight:700;font-size:1.15rem;margin-bottom:1rem}
+.summary .empty{opacity:.7}
+.summary label{font-weight:700;font-size:.9rem;display:block;margin:.6rem 0 .2rem}
+.summary input,.summary textarea{width:100%;padding:.65rem .8rem;border:2px solid var(--choc);border-radius:12px;font:inherit;background:var(--paper);color:var(--choc)}
+.summary .btn{width:100%;margin-top:1rem}
+footer{padding:1.5rem 0;text-align:center;font-size:.9rem}
+
+/* cart bar + toast */
+.cartbar{position:fixed;left:50%;bottom:1rem;transform:translate(-50%,150%);width:min(92%,460px);background:var(--choc);color:var(--paper);border-radius:999px;padding:.6rem .6rem .6rem 1.3rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;z-index:30;transition:transform .45s cubic-bezier(.3,1.4,.5,1);box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.cartbar.show{transform:translate(-50%,0)}
+.cartbar .btn{background:var(--saffron);color:var(--choc)}
+
+/* scroll reveal */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s ease;transition-delay:var(--d,0s)}
+.reveal.in{opacity:1;transform:none}
+
+/* motion only when allowed */
+@media (prefers-reduced-motion:no-preference){
+  h1 span i{transform:translateY(105%);animation:up .8s cubic-bezier(.2,.8,.2,1) forwards}
+  h1 span:nth-child(2) i{animation-delay:.12s}
+  h1 span:nth-child(3) i{animation-delay:.24s}
+  @keyframes up{to{transform:none}}
+  .cake .tier,.cake .cherry,.cake .drip{animation:drop .7s cubic-bezier(.3,1.4,.5,1) both}
+  .cake .t1{animation-delay:.1s}.cake .t2,.cake .drip{animation-delay:.25s}.cake .t3{animation-delay:.4s}.cake .cherry{animation-delay:.55s}
+  @keyframes drop{from{opacity:0;translate:0 -50px}to{opacity:1;translate:0 0}}
+  .cake-inner{animation:float 4s ease-in-out 1.2s infinite}
+  @keyframes float{50%{transform:translateY(-12px) rotate(1.5deg)}}
+  .sprinkle{animation:fall linear infinite}
+  @keyframes fall{to{transform:translateY(560px) rotate(360deg)}}
+}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  .marquee div{animation:none}
+  .sprinkle{display:none}
+  html{scroll-behavior:auto}
+}
+
+@media (max-width:760px){
+  .hero .wrap,.about .wrap,.contact .wrap{grid-template-columns:1fr}
+  .cake{width:min(70%,260px)}
+  .hero .btn+.btn{margin-left:0;margin-top:.6rem}
+  section{padding:3rem 0}
+  .burger{display:block}
+  .nav ul{display:none;position:absolute;top:100%;left:0;right:0;background:var(--pink);flex-direction:column;padding:1rem 1.25rem 1.25rem;gap:.9rem;align-items:flex-start;box-shadow:0 8px 16px rgba(58,31,27,.15)}
+  .nav ul.open{display:flex}
+}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a class="logo" href="#top">Meethi Baat Bakes</a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="links">Menu</button>
+    <ul id="links">
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#order">How to order</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero" id="hero">
+    <div class="wrap">
+      <div>
+        <h1><span><i>Cakes baked</i></span><span><i>at home, for</i></span><span><i>your table.</i></span></h1>
+        <p>Fresh cakes, brownies and cupcakes made to order in Gulshan-e-Iqbal, Karachi. Build your order below and send it on WhatsApp.</p>
+        <a class="btn" href="#menu">See the menu</a>
+        <a class="btn alt" href="#contact">Your order</a>
+      </div>
+      <div class="cake" role="img" aria-label="Illustration of a three tier cake with a cherry on top">
+        <div class="cake-inner">
+          <div class="tier t1"></div><div class="tier t2"></div><div class="drip"></div><div class="tier t3"></div><div class="cherry"></div><div class="plate"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true"><div id="marquee"></div></div>
+
+  <section id="menu">
+    <div class="wrap">
+      <h2 class="reveal">Menu</h2>
+      <p class="sub reveal">Everything is baked fresh after you order. Tap Add and your order builds up at the bottom.</p>
+      <div class="tabs reveal" role="group" aria-label="Filter menu">
+        <button class="tab" data-f="all" aria-pressed="true">All</button>
+        <button class="tab" data-f="cake" aria-pressed="false">Cakes</button>
+        <button class="tab" data-f="bites" aria-pressed="false">Bites</button>
+      </div>
+      <div class="menu" id="menuGrid"></div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="wrap">
+      <div class="reveal">
+        <h2>Small kitchen, big flavour</h2>
+        <p>Meethi Baat Bakes started in a home kitchen with one oven and a family recipe for chocolate cake. We still bake in small batches so every order is fresh.</p>
+        <p>We use real butter and good chocolate, and we never use ready-made premix.</p>
+      </div>
+      <div class="stats reveal" style="--d:.15s">
+        <div class="stat"><b data-to="500" data-suffix="+">0</b>orders delivered</div>
+        <div class="stat"><b data-to="4.9" data-dec="1">0</b>average rating</div>
+        <div class="stat"><b data-to="24" data-suffix="h">0</b>notice for cakes</div>
+        <div class="stat"><b data-to="6">0</b>flavours on the menu</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="order">
+    <div class="wrap">
+      <h2 class="reveal">How to order</h2>
+      <p class="sub reveal">Three steps and your order is confirmed.</p>
+      <ol class="steps">
+        <li class="reveal"><strong>Pick your items.</strong><br>Add them from the menu. Change quantities any time.</li>
+        <li class="reveal" style="--d:.12s"><strong>Send on WhatsApp.</strong><br>We reply with the final price, date and delivery charges.</li>
+        <li class="reveal" style="--d:.24s"><strong>Pay half in advance.</strong><br>Pay the rest on delivery. Easypaisa, JazzCash and bank transfer accepted.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="reveal">
+        <h2>Your order</h2>
+        <div class="summary">
+          <ul id="sumList"></ul>
+          <div class="total"><span>Total</span><span id="sumTotal">Rs. 0</span></div>
+          <label for="name">Your name</label>
+          <input id="name" autocomplete="name">
+          <label for="when">Date needed</label>
+          <input id="when" type="date">
+          <label for="note">Message (optional)</label>
+          <textarea id="note" rows="2" placeholder="Flavour, message on cake, delivery area"></textarea>
+          <button class="btn" id="send" type="button">Send order on WhatsApp</button>
+        </div>
+      </div>
+      <div class="info reveal" style="--d:.15s">
+        <h2>Find us</h2>
+        <p><strong>Address:</strong> Block 13-D, Gulshan-e-Iqbal, Karachi</p>
+        <p><strong>WhatsApp:</strong> <a href="https://wa.me/923000000000">0300 0000000</a></p>
+        <p><strong>Hours:</strong> Monday to Saturday, 10 am to 8 pm</p>
+        <p><strong>Instagram:</strong> @meethibaatbakes</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">&copy; 2026 Meethi Baat Bakes. Demo website by Tayyaba Khan.</div></footer>
+
+<div class="cartbar" id="cartbar" role="status" aria-live="polite">
+  <span id="cartText"></span>
+  <a class="btn sm" href="#contact">Review order</a>
+</div>
+
+<script>
+  // Change this number: country code, no + or 0 (e.g. 923001234567)
+  const PHONE = "923000000000";
+
+  const items = [
+    { id:1, cat:"cake",  name:"Chocolate fudge cake",       price:2800, unit:"per pound", desc:"Three layers, dark chocolate ganache." },
+    { id:2, cat:"cake",  name:"Red velvet cake",            price:3200, unit:"per pound", desc:"Cream cheese frosting, soft crumb." },
+    { id:3, cat:"bites", name:"Fudgy brownies (box of 6)",  price:1200, unit:"per box",   desc:"Crisp top, gooey middle." },
+    { id:4, cat:"bites", name:"Vanilla cupcakes (box of 6)",price:1000, unit:"per box",   desc:"Buttercream swirl, your colour." },
+    { id:5, cat:"cake",  name:"Lotus biscoff cheesecake",   price:3500, unit:"per pound", desc:"No-bake, with a biscoff crumb base." },
+    { id:6, cat:"bites", name:"Cinnamon rolls (box of 4)",  price:1400, unit:"per box",   desc:"Warm, with cream cheese glaze." }
+  ];
+  const cart = {};
+  const fmt = n => "Rs. " + n.toLocaleString("en-PK");
+  const $ = s => document.querySelector(s);
+
+  // marquee
+  const flavours = ["Chocolate fudge","Red velvet","Brownies","Cupcakes","Biscoff cheesecake","Cinnamon rolls"];
+  $("#marquee").innerHTML = [...flavours,...flavours,...flavours,...flavours].map(f=>"<span>"+f+"</span>").join("");
+
+  // sprinkles in hero
+  const colors = ["#3a1f1b","#b5d08a","#f4b73c","#fff6f4","#c8283b"];
+  for (let i=0;i<22;i++){
+    const s = document.createElement("span");
+    s.className = "sprinkle";
+    s.style.left = Math.random()*100+"%";
+    s.style.background = colors[i%colors.length];
+    s.style.animationDuration = (5+Math.random()*5)+"s";
+    s.style.animationDelay = (-Math.random()*8)+"s";
+    s.style.transform = "rotate("+Math.random()*180+"deg)";
+    $("#hero").appendChild(s);
+  }
+
+  // menu cards
+  const grid = $("#menuGrid");
+  items.forEach((it,i)=>{
+    const card = document.createElement("article");
+    card.className = "item reveal c"+(i%4);
+    card.dataset.cat = it.cat;
+    card.style.setProperty("--d",(i%3)*0.08+"s");
+    card.innerHTML = "<h3></h3><p class='desc'></p><p class='price'></p><div class='add'></div>";
+    card.querySelector("h3").textContent = it.name;
+    card.querySelector(".desc").textContent = it.desc;
+    card.querySelector(".price").textContent = fmt(it.price)+" "+it.unit;
+    grid.appendChild(card);
+    it.el = card.querySelector(".add");
+    renderAdd(it);
+
+    // tilt on hover (mouse only)
+    card.addEventListener("mousemove",e=>{
+      if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX-r.left)/r.width-.5, y = (e.clientY-r.top)/r.height-.5;
+      card.style.transform = "perspective(700px) rotateY("+x*8+"deg) rotateX("+(-y*8)+"deg) translateY(-4px)";
+    });
+    card.addEventListener("mouseleave",()=>{card.style.transform="";});
+  });
+
+  function renderAdd(it){
+    const q = cart[it.id]||0;
+    if(!q){
+      it.el.innerHTML = "<button class='btn sm' type='button'>Add</button>";
+      it.el.firstChild.onclick = ()=>change(it,1);
+    } else {
+      it.el.innerHTML = "<div class='qty'><button type='button' aria-label='Remove one'>&minus;</button><output>"+q+"</output><button type='button' aria-label='Add one'>+</button></div>";
+      const b = it.el.querySelectorAll("button");
+      b[0].onclick = ()=>change(it,-1);
+      b[1].onclick = ()=>change(it,1);
+      const o = it.el.querySelector("output");
+      o.classList.add("pop");
+    }
+  }
+
+  function change(it,d){
+    cart[it.id] = Math.max(0,(cart[it.id]||0)+d);
+    if(!cart[it.id]) delete cart[it.id];
+    renderAdd(it);
+    update();
+  }
+
+  function update(){
+    const list = items.filter(i=>cart[i.id]);
+    const count = list.reduce((a,i)=>a+cart[i.id],0);
+    const total = list.reduce((a,i)=>a+cart[i.id]*i.price,0);
+    $("#cartText").textContent = count+(count===1?" item":" items")+" | "+fmt(total);
+    $("#cartbar").classList.toggle("show",count>0);
+    $("#sumTotal").textContent = fmt(total);
+    $("#sumList").innerHTML = list.length
+      ? list.map(i=>"<li><span>"+cart[i.id]+" x "+i.name+"</span><span>"+fmt(cart[i.id]*i.price)+"</span></li>").join("")
+      : "<li class='empty'>Nothing added yet. Pick something from the menu.</li>";
+  }
+  update();
+
+  // filter tabs
+  document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>{
+    document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-pressed",x===t));
+    document.querySelectorAll(".item").forEach(c=>c.classList.toggle("hide",t.dataset.f!=="all"&&c.dataset.cat!==t.dataset.f));
+  }));
+
+  // send order
+  $("#when").min = new Date().toISOString().split("T")[0];
+  $("#send").addEventListener("click",()=>{
+    const list = items.filter(i=>cart[i.id]);
+    if(!list.length){ location.hash="#menu"; return; }
+    const total = list.reduce((a,i)=>a+cart[i.id]*i.price,0);
+    const name = $("#name").value.trim(), when = $("#when").value, note = $("#note").value.trim();
+    let msg = "Assalam o Alaikum, I want to place an order:\n";
+    list.forEach(i=>{ msg += "- "+cart[i.id]+" x "+i.name+" ("+fmt(cart[i.id]*i.price)+")\n"; });
+    msg += "Total: "+fmt(total);
+    if(name) msg += "\nName: "+name;
+    if(when) msg += "\nDate needed: "+when;
+    if(note) msg += "\nNote: "+note;
+    window.open("https://wa.me/"+PHONE+"?text="+encodeURIComponent(msg),"_blank","noopener");
+  });
+
+  // header shadow + mobile menu
+  addEventListener("scroll",()=>$("#hdr").classList.toggle("scrolled",scrollY>10),{passive:true});
+  $("#burger").addEventListener("click",()=>{
+    const open = $("#links").classList.toggle("open");
+    $("#burger").setAttribute("aria-expanded",open);
+  });
+  $("#links").addEventListener("click",()=>{ $("#links").classList.remove("open"); $("#burger").setAttribute("aria-expanded","false"); });
+
+  // scroll reveal + count-up
+  const io = new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
+  }),{threshold:.15});
+  document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+
+  const reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const co = new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting) return;
+    co.unobserve(e.target);
+    const el = e.target, to = +el.dataset.to, dec = +(el.dataset.dec||0), suf = el.dataset.suffix||"";
+    if(reduce){ el.textContent = to.toFixed(dec)+suf; return; }
+    const t0 = performance.now();
+    (function tick(t){
+      const p = Math.min((t-t0)/1400,1), v = to*(1-Math.pow(1-p,3));
+      el.textContent = v.toFixed(dec)+(p===1?suf:"");
+      if(p<1) requestAnimationFrame(tick);
+    })(t0);
+  }),{threshold:.6});
+  document.querySelectorAll("[data-to]").forEach(el=>co.observe(el));
+</script>
+</body>
+</html>
